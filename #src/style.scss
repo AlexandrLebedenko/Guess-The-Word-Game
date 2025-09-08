@@ -1,0 +1,167 @@
+@import "./reset.scss";
+$color-white: #f2f5f9;
+$color-black: #030616;
+$color-light-black: #223344;
+$color-gray: #4a5567;
+$color-light-gray: #e5e7eb;
+$color-violet: #7429c6;
+$color-pink: #c951e7;
+$color-dark-pink: #672171;
+$gamebox-color: #171e30;
+$bg-color: #171e30;
+$text-styles: (
+  large-text: (
+    font-size: 2rem,
+    font-weight: 600,
+    color: $color-light-gray,
+  ),
+  medium-text: (
+    font-size: 1.25rem,
+    font-weight: 600,
+    color: $color-gray,
+  ),
+  small-text: (
+    font-size: 0.75rem,
+    font-weight: 400,
+    color: $color-white,
+  ),
+  button-text: (
+    font-size: 0.875rem,
+    font-weight: 400,
+    color: $color-white,
+  ),
+);
+@mixin text-format($type) {
+  font-size: map-get(map-get($text-styles, $type), font-size);
+  font-weight: map-get(map-get($text-styles, $type), font-weight);
+  color: map-get(map-get($text-styles, $type), color);
+}
+.wrapper {
+  min-height: 100vh;
+  min-width: 100%;
+  background-color: $bg-color;
+  font-family: "Outfit", sans-serif;
+  background-image: url(../img/bg-guess-the-word.jpg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.game-box {
+  width: 100%;
+  max-width: 418px;
+  padding: 24px 26px 32px 26px;
+  background-color: $gamebox-color;
+  border-radius: 1rem;
+}
+.title {
+  @include text-format(medium-text);
+  text-align: center;
+  max-width: 100%;
+  margin-bottom: 1.5rem;
+}
+.scrambled-word-display {
+  @include text-format(large-text);
+  max-width: 100%;
+  text-align: center;
+  padding: 0.75rem;
+  margin-bottom: 1.5rem;
+  background-color: $color-gray;
+  border-radius: 0.5rem;
+  box-shadow: 0px 4px 0px 0px #030616;
+  letter-spacing: 1rem;
+}
+////
+.progress-box {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  max-width: 100%;
+  margin-bottom: 3.25rem;
+  padding: 0 0.75rem;
+  &__item {
+    @include text-format(small-text);
+    &:first-child {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+}
+.progress-bar {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  gap: 0.375rem;
+  margin-left: 0.5rem;
+  &__item {
+    height: 6px;
+    width: 6px;
+    background-color: $color-gray;
+    border-radius: 50%;
+  }
+  &__item--active {
+    background-color: $color-violet;
+  }
+}
+////
+.input-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.375rem;
+  max-width: 100%;
+  margin-bottom: 3.25rem;
+  &__item {
+    @include text-format(medium-text);
+    color: $color-white;
+    padding: 0.375rem 0;
+    border-radius: 0.5rem;
+    border: 2px solid $color-gray;
+    text-align: center;
+    max-width: calc(1ch + 2rem);
+  }
+  &__item--active {
+    border-color: $color-dark-pink;
+    animation: blink 1s infinite;
+  }
+}
+@keyframes blink {
+  0%,
+  100% {
+    color: $color-white;
+  }
+  50% {
+    color: transparent;
+  }
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: stretch;
+  gap: 2.5rem;
+  padding: 0 2.5rem;
+  &__item {
+    @include text-format(button-text);
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background-color: $color-pink;
+    filter: drop-shadow(0px 4px 0px #7b248a);
+    transition: filter 150ms ease-in-out, transform 150ms ease-in-out;
+    &:active {
+      filter: drop-shadow(0px 0px 0px #7b248a);
+      transform: translateY(4px);
+    }
+  }
+}

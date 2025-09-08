@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="./scripts/index.js" defer></script>
+    <title>Guess The Word Game</title>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="game-box">
+        <h1 class="title"><img class="logo" src="./img/word-scramblle-logo.svg" alt="Word Scramblle" /></h1>
+        <input class="scrambled-word-display" type="text" value="relowf" aria-label="Scrambled word display" />
+        <div class="progress-box">
+          <div class="progress-box__item">
+            <div>Tries <span class="progress-box__tries-counter">(4/5)</span>:</div>
+            <div class="progress-bar">
+              <span class="progress-bar__item progress-bar__item--active"></span>
+              <span class="progress-bar__item progress-bar__item--active"></span>
+              <span class="progress-bar__item progress-bar__item--active"></span>
+              <span class="progress-bar__item progress-bar__item--active"></span>
+              <span class="progress-bar__item"></span>
+            </div>
+          </div>
+          <div class="progress-box__item">Mistakes: <span class="progress-box__word-mistakes">a,e,w,t</span></div>
+        </div>
+        <div class="input-box">
+          <input class="input-box__item" type="text" maxlength="1" value="f" readonly />
+          <input class="input-box__item" type="text" maxlength="1" value="l" readonly />
+          <input class="input-box__item" type="text" maxlength="1" value="o" readonly />
+          <input class="input-box__item" type="text" maxlength="1" value="w" readonly />
+          <input class="input-box__item input-box__item--active" type="text" maxlength="1" value="_" />
+          <input class="input-box__item" type="text" maxlength="1" value="" readonly />
+        </div>
+        <div class="btn-row">
+          <button class="btn-row__item random-btn" type="button">Random</button>
+          <button class="btn-row__item reset-btn" type="button">Reset</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
