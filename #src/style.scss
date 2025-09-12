@@ -18,7 +18,7 @@ $text-styles: (
   medium-text: (
     font-size: 1.25rem,
     font-weight: 600,
-    color: $color-gray,
+    color: $color-white,
   ),
   small-text: (
     font-size: 0.75rem,
@@ -122,16 +122,22 @@ $text-styles: (
   margin-bottom: 3.25rem;
   &__item {
     @include text-format(medium-text);
-    color: $color-white;
+    position: relative;
     padding: 0.375rem 0;
     border-radius: 0.5rem;
     border: 2px solid $color-gray;
     text-align: center;
     max-width: calc(1ch + 2rem);
-  }
-  &__item--active {
-    border-color: $color-dark-pink;
-    animation: blink 1s infinite;
+    // pointer-events: none;
+    &:focus {
+      border-color: $color-dark-pink;
+      &::after {
+        content: "_";
+        position: absolute;
+        @include text-format(medium-text);
+        animation: blink 1s infinite;
+      }
+    }
   }
 }
 @keyframes blink {
